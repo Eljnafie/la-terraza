@@ -4,20 +4,24 @@
  */
 
 import React, { useState, useEffect, useRef } from "react";
-import { Coffee, Anchor, Utensils, Pizza, IceCream, ChefHat, Sunrise, Fish, Settings } from "lucide-react";
+import { Coffee, Anchor, Utensils, Pizza, IceCream, ChefHat, Sunrise, Fish, Settings, Clock } from "lucide-react";
 import { useMenu } from "./context/MenuContext";
 import MenuSection from "./components/MenuSection";
 import AdminPanel from "./components/AdminPanel";
+import ReservationForm from "./components/ReservationForm";
 
 export default function App() {
   const { menuList } = useMenu();
   const [activeSection, setActiveSection] = useState<string>("");
-  const [view, setView] = useState<'menu' | 'admin'>('menu');
+  const [view, setView] = useState<'menu' | 'admin' | 'reservation'>('menu');
   const navRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     const handleHashChange = () => {
-      setView(window.location.hash === '#admin' ? 'admin' : 'menu');
+      const hash = window.location.hash;
+      if (hash === '#admin') setView('admin');
+      else if (hash === '#reservation') setView('reservation');
+      else setView('menu');
     };
     handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
@@ -64,6 +68,9 @@ export default function App() {
 
   if (view === 'admin') {
     return <AdminPanel />;
+  }
+  if (view === 'reservation') {
+    return <ReservationForm />;
   }
 
   const scrollToSection = (id: string) => {
@@ -113,9 +120,16 @@ export default function App() {
           <h1 className="font-serif text-5xl md:text-7xl font-bold tracking-tight mb-4">
             LA TERRAZA
           </h1>
-          <p className="text-[#aaddcc] uppercase tracking-[0.2em] font-medium text-sm md:text-balance">
+          <p className="text-[#aaddcc] uppercase tracking-[0.2em] font-medium text-sm md:text-balance mb-8">
             We cook it you enjoy it
           </p>
+          <a
+            href="#reservation"
+            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-[#1e3c50] hover:bg-[#e4ebf0] rounded-full font-semibold transition-colors shadow-lg"
+          >
+            <Clock size={18} />
+            Book a Table / حجز طاولة
+          </a>
         </div>
       </header>
 
